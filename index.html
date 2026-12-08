@@ -1274,6 +1274,62 @@
       .video-grid { grid-template-columns: 1fr; }
     }
 
+    /* ── Ședințe foto (teaser Patreon) ────────────── */
+    #foto {
+      background: var(--parchment);
+      border-top: 1px solid rgba(196,146,42,0.15);
+    }
+    .foto-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .foto-inner .section-label { justify-content: center; }
+    .foto-inner .section-label::after { display: none; }
+    .foto-inner .section-label::before {
+      content: ''; display: block; height: 1px; width: 48px;
+      background: var(--gold); opacity: 0.5;
+    }
+    .foto-sub {
+      font-size: 1.05rem; font-style: italic; color: var(--text-muted);
+      max-width: 640px; margin: 8px auto 40px;
+    }
+    .foto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .foto-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(196,146,42,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      /* fundal de rezervă cât timp nu există încă fotografia */
+      background: linear-gradient(160deg, var(--warm-brown) 0%, var(--warm-dark) 100%);
+    }
+    .foto-tile img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .foto-tile--locked img { filter: blur(14px) saturate(0.8); transform: scale(1.12); }
+    .foto-lock {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+      background: rgba(28,18,8,0.45);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif; font-size: 0.78rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .foto-lock svg { width: 30px; height: 30px; }
+    .foto-cta { margin-top: 44px; }
+    .foto-cta .btn-primary[aria-disabled="true"] {
+      opacity: 0.6; cursor: default; pointer-events: none;
+    }
+    .foto-note { font-size: 0.9rem; color: var(--text-muted); margin-top: 14px; font-style: italic; }
+    @media (max-width: 760px) {
+      .foto-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .foto-tile:nth-child(3) { display: none; }
+    }
+
     /* ── CTA / Order ──────────────────────────────── */
     #comanda {
       background: linear-gradient(160deg, #0D0804 0%, #1C1208 40%, #2A1C0E 70%, #0D0804 100%);
@@ -1628,6 +1684,7 @@
     <li><a href="#cuprins">Cuprins</a></li>
     <li><a href="#autor">Autor</a></li>
     <li><a href="#video">Video</a></li>
+    <li><a href="#foto">Foto</a></li>
     <li><a href="#comanda">Comandă</a></li>
   </ul>
 </nav>
@@ -3201,6 +3258,53 @@
   </div>
 </section>
 
+<!-- ── Ședințe foto (teaser Patreon) ───────────────────
+     Pentru a actualiza:
+     1. Pune fotografiile de previzualizare în folderul /foto
+        (foto/preview-1.jpg, foto/preview-2.jpg, foto/preview-3.jpg).
+        Prima e afișată clar, celelalte două estompate.
+     2. Când pagina de Patreon există, completează data-patreon
+        de pe butonul de mai jos cu linkul ei.
+-->
+<section id="foto">
+  <div class="foto-inner">
+    <div class="section-label">Ședințe foto</div>
+    <h2 class="section-title">Dincolo de cuvinte</h2>
+    <p class="foto-sub">Ședințele foto pe care le realizez, în galerii complete, la rezoluție maximă, împreună cu povestea din spatele fiecăreia. Disponibile pentru susținătorii de pe Patreon.</p>
+
+    <div class="foto-grid">
+      <div class="foto-tile">
+        <img src="/foto/preview-1.jpg" alt="Previzualizare dintr-o ședință foto" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="foto-tile foto-tile--locked">
+        <img src="/foto/preview-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="foto-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Doar pentru susținători</span></div>
+      </div>
+      <div class="foto-tile foto-tile--locked">
+        <img src="/foto/preview-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="foto-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Doar pentru susținători</span></div>
+      </div>
+    </div>
+
+    <div class="foto-cta">
+      <a id="patreonLink" class="btn-primary" data-patreon="" href="#foto" target="_blank" rel="noopener">Vezi galeria completă pe Patreon</a>
+      <p class="foto-note" id="patreonNote">Galeriile complete sunt publicate pe Patreon.</p>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var a = document.getElementById('patreonLink');
+    var url = a && a.getAttribute('data-patreon');
+    if (url) { a.href = url; return; }
+    // Pagina de Patreon nu există încă: butonul rămâne inactiv.
+    a.textContent = 'Pagina de Patreon — în curând';
+    a.setAttribute('aria-disabled', 'true');
+    a.removeAttribute('target');
+    document.getElementById('patreonNote').textContent = 'Lansez în curând galeriile complete pe Patreon.';
+  })();
+</script>
+
 <!-- ── CTA / Comandă ──────────────────────────────────── -->
 <section id="comanda">
   <div class="cta-inner">
@@ -3235,7 +3339,8 @@
         <li><a href="#despre-carte">Despre carte</a></li>
         <li><a href="#cuprins">Cuprins</a></li>
         <li><a href="#autor">Autor</a></li>
-    <li><a href="#video">Video</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#foto">Foto</a></li>
         <li><a href="#comanda">Comandă</a></li>
       </ul>
       <h5 style="margin-top:18px">Contact</h5>
