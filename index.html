@@ -1336,6 +1336,45 @@
     .cta-options .btn-primary { padding: 18px 48px; font-size: 0.88rem; }
     .cta-options .btn-secondary { padding: 17px 40px; font-size: 0.88rem; }
 
+    .store-grid {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .store-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 120px;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .store-card:hover { transform: translateY(-4px); }
+    .store-card img {
+      width: 100px;
+      border-radius: 4px;
+      border: 1px solid rgba(196,146,42,0.35);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .store-card:hover img {
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px rgba(196,146,42,0.3);
+    }
+    .store-card span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.77);
+      transition: color 0.3s;
+    }
+    .store-card:hover span { color: var(--gold-light); }
+
     .cta-note {
       font-size: 0.85rem;
       color: rgba(255, 255, 255, 0.40);
@@ -3210,11 +3249,23 @@
       <em>YESHUA — Iisus fără creștinism</em>, în format tipărit, este disponibilă la librăriile online partenere de mai jos.
     </p>
 
-    <div class="cta-options">
-      <a href="https://carturesti.ro/carte/yeshua-iisus-fara-crestinism-5509138107" class="btn-secondary" target="_blank" rel="noopener">Cărturești</a>
-      <a href="https://www.libris.ro/carte/yeshua-iisus-fara-crestinism-silviu-rotariu/48752844" class="btn-secondary" target="_blank" rel="noopener">Libris</a>
-      <a href="https://www.emag.ro/yeshua-iisus-fara-crestinism-silviu-rotariu-dist-rotariu-9789730441888/pd/DQ5T527BM/" class="btn-secondary" target="_blank" rel="noopener">eMAG</a>
-      <a href="https://www.librariaonline.ro/carte/yeshua-silviu-rotariu-letras-p10266624" class="btn-secondary" target="_blank" rel="noopener">Librăria Online</a>
+    <div class="store-grid">
+      <a class="store-card" href="https://carturesti.ro/carte/yeshua-iisus-fara-crestinism-5509138107" target="_blank" rel="noopener">
+        <img src="/cover.jpg" alt="YESHUA — Iisus fără creștinism, la Cărturești" loading="lazy" />
+        <span>Cărturești</span>
+      </a>
+      <a class="store-card" href="https://www.libris.ro/carte/yeshua-iisus-fara-crestinism-silviu-rotariu/48752844" target="_blank" rel="noopener">
+        <img src="/cover.jpg" alt="YESHUA — Iisus fără creștinism, la Libris" loading="lazy" />
+        <span>Libris</span>
+      </a>
+      <a class="store-card" href="https://www.emag.ro/yeshua-iisus-fara-crestinism-silviu-rotariu-dist-rotariu-9789730441888/pd/DQ5T527BM/" target="_blank" rel="noopener">
+        <img src="/cover.jpg" alt="YESHUA — Iisus fără creștinism, pe eMAG" loading="lazy" />
+        <span>eMAG</span>
+      </a>
+      <a class="store-card" href="https://www.librariaonline.ro/carte/yeshua-silviu-rotariu-letras-p10266624" target="_blank" rel="noopener">
+        <img src="/cover.jpg" alt="YESHUA — Iisus fără creștinism, la Librăria Online" loading="lazy" />
+        <span>Librăria Online</span>
+      </a>
     </div>
 
     <p class="cta-note">Prețuri și livrare conform fiecărei librării partenere</p>
